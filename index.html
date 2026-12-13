@@ -625,7 +625,7 @@ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 
 /* contacts */
-[['Email','email','your-email'],['LinkedIn','linkedin','your-linkedin-url'],['GitHub','github','your-github-url'],['Telegram','telegram','your-telegram-url']].forEach(([name,key,ph])=>{
+[['Email','email','sirojiddinovxd@gmail.com'],['LinkedIn','linkedin','www.linkedin.com/in/xudoyor-sirojiddinov-586148384'],['GitHub','github','https://github.com/xudoyor-cyber'],['Telegram','telegram','https://t.me/darkly_white']].forEach(([name,key,ph])=>{
   const v=CONTACTS[key].trim(), el=document.createElement(v?'a':'div');
   el.className='row';
   if(v){ el.href=key==='email'?'mailto:'+v:v; if(key!=='email'){el.target='_blank';el.rel='noopener';} }
