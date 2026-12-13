@@ -616,18 +616,28 @@ footer strong{color:var(--ink);font-weight:600}
    EDIT YOUR CONTACTS HERE. Empty value = visible placeholder.
    email: 'name@domain.com'   the others: full https:// address
    ============================================================ */
-const CONTACTS = { email:'', linkedin:'', github:'', telegram:'' };
+const CONTACTS = {
+  email: 'sirojiddinovxd@gmail.com',
+  linkedin: 'https://linkedin.com',
+  github: 'https://github.com/xudoyor-cyber',
+  telegram: 'https://t.me'
+};
 
 (() => {
-const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
-const root=document.documentElement, RM=root.classList.contains('rm');
-const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+  const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+  const root=document.documentElement, RM=root.classList.contains('rm');
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 
 /* contacts */
-[['Email','email','sirojiddinovxd@gmail.com'],['LinkedIn','linkedin','www.linkedin.com/in/xudoyor-sirojiddinov-586148384'],['GitHub','github','https://github.com/xudoyor-cyber'],['Telegram','telegram','https://t.me/darkly_white']].forEach(([name,key,ph])=>{
-  const v=CONTACTS[key].trim(), el=document.createElement(v?'a':'div');
-  el.className='row';
+[
+    ['Email', 'email', 'name@domain.com'],
+    ['LinkedIn', 'linkedin', 'https://linkedin.com'],
+    ['GitHub', 'github', 'https://github.com'],
+    ['Telegram', 'telegram', 't.me/username']
+  ].forEach(([name, key, ph]) => {
+    const v = CONTACTS[key].trim(), el = document.createElement(v ? 'a' : 'div');
+    el.className = 'row';
   if(v){ el.href=key==='email'?'mailto:'+v:v; if(key!=='email'){el.target='_blank';el.rel='noopener';} }
   el.innerHTML='<b></b><span></span><i aria-hidden="true">↗</i>';
   el.children[0].textContent=name; el.children[1].textContent=v?v.replace(/^https?:\/\//,''):'[ '+ph+' ]';
